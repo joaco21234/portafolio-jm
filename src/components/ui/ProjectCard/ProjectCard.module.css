@@ -1,0 +1,183 @@
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.imageContainer {
+  height: 12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradientes para diferentes tipos de proyecto */
+.default {
+  background: linear-gradient(135deg, #60a5fa, #a855f7);
+}
+
+.ecommerce {
+  background: linear-gradient(135deg, #34d399, #3b82f6);
+}
+
+.dashboard {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+.mobile {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+}
+
+.imageIcon {
+  color: white;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.card:hover .imageIcon {
+  opacity: 0.5;
+  transform: scale(1.1);
+}
+
+.icon {
+  width: 4rem;
+  height: 4rem;
+}
+
+.content {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  color: #6b7280;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.techTag {
+  padding: 0.25rem 0.75rem;
+  background: #f3f4f6;
+  color: #374151;
+  font-size: 0.875rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.techTag:hover {
+  background: #e5e7eb;
+  transform: scale(1.05);
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
+}
+
+.link:hover {
+  color: #1d4ed8;
+  transform: translateX(2px);
+}
+
+.githubLink {
+  color: #6b7280;
+}
+
+.githubLink:hover {
+  color: #374151;
+}
+
+.linkIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Efectos especiales para hover en la tarjeta completa */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #60a5fa, #a855f7);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .content {
+    padding: 1.25rem;
+  }
+  
+  .title {
+    font-size: 1.125rem;
+  }
+  
+  .description {
+    font-size: 0.875rem;
+  }
+  
+  .links {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .imageContainer {
+    height: 10rem;
+  }
+  
+  .icon {
+    width: 3rem;
+    height: 3rem;
+  }
+}
