@@ -1,6 +1,6 @@
 .section {
   min-height: 100vh;
-  background: #000000;
+  background: #12134d; /* Fondo blanco de vuelta */
   padding: 5rem 1rem;
   display: flex;
   align-items: center;
@@ -20,14 +20,14 @@
 .title {
   font-size: 3.5rem;
   font-weight: bold;
-  color: #eeeef0;
+  color: #1f2937; /* Volver a texto oscuro */
   margin-bottom: 1.5rem;
   line-height: 1.2;
 }
 
 .description {
   font-size: 1.375rem;
-  color: #e9ebee;
+  color: #e5e7eb; /* Gris claro para contraste */
   max-width: 42rem;
   margin: 0 auto;
   line-height: 1.6;
@@ -50,7 +50,7 @@
 
 .specialtyCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(250, 250, 250, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
 .iconContainer {
@@ -65,7 +65,7 @@
 }
 
 .specialtyCard:nth-child(1) .iconContainer {
-  background: #e4e6e9;
+  background: #dbeafe;
 }
 
 .specialtyCard:nth-child(2) .iconContainer {
@@ -97,22 +97,28 @@
   font-size: 1.25rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #e7eaee;
+  color: #ffffff; /* Títulos blancos */
 }
 
 .specialtyDescription {
-  color: #eaeaec;
+  color: #d1d5db; /* Descripción gris claro */
   line-height: 1.5;
 }
 
 .specialtyCard:hover .iconContainer {
   transform: scale(1.1);
-  background-color: #fff;
-  border-radius: 50%;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Media Queries */
+/* Beams como fondo absoluto */
+.beamsBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none; /* Para que no interfiera con los clicks */
+}
 @media (max-width: 768px) {
   .section {
     padding: 3rem 1rem;

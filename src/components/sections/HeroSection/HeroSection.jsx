@@ -1,7 +1,7 @@
 import React from 'react';
 import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
 import styles from './HeroSection.module.css';
-import SplitText from "../../../components/reactbits/splitText";
+import Beams from '../../reactbits/beams/Beams';
 
 const HeroSection = () => {
   const scrollToNext = () => {
@@ -16,27 +16,22 @@ const HeroSection = () => {
     }
   };
 
-const handleAnimationComplete = () => {
-  console.log('All letters have animated!');
-};
-
-<SplitText
-  text="Hello, GSAP!"
-  className="text-2xl font-semibold text-center"
-  delay={100}
-  duration={0.6}
-  ease="power3.out"
-  splitType="chars"
-  from={{ opacity: 0, y: 40 }}
-  to={{ opacity: 1, y: 0 }}
-  threshold={0.1}
-  rootMargin="-100px"
-  textAlign="center"
-  onLetterAnimationComplete={handleAnimationComplete}
-/>
-
   return (
     <section className={styles.hero}>
+      {/* Beams como fondo */}
+      <div className={styles.beamsBackground}>
+        <Beams
+          beamWidth={2}
+          beamHeight={15}
+          beamNumber={12}
+          lightColor="#ffffff"
+          speed={2}
+          noiseIntensity={1.75}
+          scale={0.2}
+          rotation={0}
+        />
+      </div>
+      
       <div className={styles.content}>
         {/* Avatar */}
         <div className={styles.avatarSection}>
@@ -51,29 +46,13 @@ const handleAnimationComplete = () => {
         
         {/* Name and Title */}
         <div className={styles.textSection}>
-          <h1 className>
-            <SplitText
-              text="Joaquin Matcovich"
-              className="text-2xl font-semibold text-center"
-              delay={100}
-              duration={0.6}
-              ease="power3.out"
-              splitType="chars"
-              from={{ opacity: 0, y: 40 }}
-              to={{ opacity: 1, y: 0 }}
-              threshold={0.1}
-              rootMargin="-100px"
-              textAlign="center"
-              onLetterAnimationComplete={handleAnimationComplete}
-/>
-          </h1>
-
+          <h1 className={styles.name}>Joaquín Matcovich</h1>
           <p className={styles.title}>Desarrollador Frontend</p>
         </div>
         
         {/* Social Links */}
         <div className={styles.socialSection}>
-          <a href="https://github.com/joaco21234?tab=repositories" className={styles.socialLink} aria-label="GitHub">
+          <a href="#" className={styles.socialLink} aria-label="GitHub">
             <Github className={styles.socialIcon} />
           </a>
           <a href="#" className={styles.socialLink} aria-label="LinkedIn">
